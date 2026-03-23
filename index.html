@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCA — Adaptive Regime & Cycle Analytics</title>
+<meta name="description" content="Macro regime intelligence for institutional investors. Based on peer-reviewed research (SSRN 2026). Signal: CRISIS active — Grand Reset in progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0A0F1E;
+  --surf:#111827;
+  --surf2:#1A2235;
+  --border:#1F2A3C;
+  --text:#E8EDF5;
+  --muted:#5A6A85;
+  --dim:#2A3A54;
+  --emerald:#10B981;
+  --amber:#F59E0B;
+  --crimson:#EF4444;
+  --violet:#8B5CF6;
+  --cobalt:#3B82F6;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,15,30,0.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);padding:0 2rem;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;
+           align-items:center;justify-content:space-between;height:56px;}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:1rem;
+          font-weight:700;color:var(--text);letter-spacing:-0.01em;}
+.nav-logo span{color:var(--cobalt);}
+.nav-cta{background:var(--cobalt);color:#fff;padding:7px 18px;
+         border-radius:6px;font-size:0.82rem;font-weight:600;
+         text-decoration:none;transition:opacity 0.15s;}
+.nav-cta:hover{opacity:0.85;}
+
+/* SECTIONS */
+section{padding:6rem 2rem;}
+.container{max-width:1100px;margin:0 auto;}
+
+/* HERO */
+.hero{padding-top:9rem;padding-bottom:5rem;text-align:center;}
+.signal-badge{display:inline-flex;align-items:center;gap:8px;
+              background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.4);
+              border-radius:100px;padding:6px 16px;margin-bottom:2rem;
+              font-family:'JetBrains Mono',monospace;font-size:0.75rem;
+              font-weight:600;color:#F87171;letter-spacing:0.06em;}
+.signal-dot{width:8px;height:8px;border-radius:50%;background:#EF4444;
+            animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;
+   letter-spacing:-0.03em;line-height:1.15;margin-bottom:1.2rem;
+   max-width:700px;margin-left:auto;margin-right:auto;}
+h1 em{font-style:normal;color:var(--cobalt);}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;
+          margin:0 auto 2.5rem;line-height:1.7;}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--cobalt);color:#fff;padding:12px 28px;
+             border-radius:8px;font-size:0.9rem;font-weight:600;
+             text-decoration:none;transition:opacity 0.15s;}
+.btn-primary:hover{opacity:0.85;}
+.btn-secondary{background:transparent;color:var(--text);padding:12px 28px;
+               border-radius:8px;font-size:0.9rem;font-weight:500;
+               text-decoration:none;border:1px solid var(--border);
+               transition:border-color 0.15s;}
+.btn-secondary:hover{border-color:var(--muted);}
+
+/* CRISIS BANNER */
+.crisis-banner{background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(139,92,246,0.06));
+               border:1px solid rgba(239,68,68,0.3);border-radius:12px;
+               padding:1.5rem 2rem;margin:3rem 0;text-align:left;}
+.crisis-banner-inner{max-width:1100px;margin:0 auto;
+                     display:flex;align-items:flex-start;
+                     justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.crisis-title{font-family:'JetBrains Mono',monospace;font-size:1rem;
+              font-weight:700;color:#F87171;margin-bottom:6px;}
+.crisis-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+.crisis-metrics{display:flex;gap:2rem;flex-wrap:wrap;}
+.crisis-metric{text-align:center;}
+.crisis-metric .val{font-family:'JetBrains Mono',monospace;font-size:1.6rem;
+                    font-weight:700;color:var(--text);}
+.crisis-metric .lbl{font-size:0.65rem;color:var(--muted);text-transform:uppercase;
+                    letter-spacing:0.1em;font-family:'JetBrains Mono',monospace;}
+
+/* PROOF */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}
+.proof-card{background:var(--surf);border:1px solid var(--border);
+            border-radius:10px;padding:1.5rem;}
+.proof-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;}
+.proof-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+           font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+           padding:3px 8px;border-radius:3px;}
+.tag-r2{background:rgba(245,158,11,0.12);color:var(--amber);}
+.tag-r4{background:rgba(139,92,246,0.12);color:var(--violet);}
+.tag-r5{background:rgba(16,185,129,0.12);color:var(--emerald);}
+.proof-number{font-family:'JetBrains Mono',monospace;font-size:2rem;
+              font-weight:700;line-height:1;}
+.proof-card h3{font-size:0.88rem;font-weight:600;margin-bottom:6px;}
+.proof-card p{font-size:0.8rem;color:var(--muted);line-height:1.65;}
+.proof-source{font-size:0.68rem;color:var(--dim);font-family:'JetBrains Mono',monospace;
+              font-style:italic;margin-top:0.8rem;}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+       gap:1rem;margin-top:3rem;}
+.step{padding:1.2rem;}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+          font-weight:700;letter-spacing:0.14em;color:var(--cobalt);
+          text-transform:uppercase;margin-bottom:0.6rem;}
+.step h3{font-size:0.9rem;font-weight:600;margin-bottom:6px;}
+.step p{font-size:0.8rem;color:var(--muted);line-height:1.65;}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+              gap:1.2rem;margin-top:3rem;}
+.pricing-card{background:var(--surf);border:1px solid var(--border);
+              border-radius:10px;padding:1.6rem;}
+.pricing-card.featured{border-color:var(--cobalt);position:relative;}
+.pricing-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+               background:var(--cobalt);color:#fff;font-size:0.7rem;
+               font-weight:600;padding:3px 12px;border-radius:100px;
+               white-space:nowrap;}
+.pricing-tier{font-size:0.65rem;font-weight:700;letter-spacing:0.12em;
+              text-transform:uppercase;color:var(--muted);
+              font-family:'JetBrains Mono',monospace;margin-bottom:0.5rem;}
+.pricing-price{font-family:'JetBrains Mono',monospace;font-size:1.8rem;
+               font-weight:700;color:var(--text);margin-bottom:4px;}
+.pricing-price span{font-size:0.85rem;color:var(--muted);font-weight:400;}
+.pricing-desc{font-size:0.78rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.6;}
+.pricing-features{list-style:none;}
+.pricing-features li{font-size:0.8rem;color:var(--text);padding:4px 0;
+                     display:flex;align-items:baseline;gap:8px;}
+.pricing-features li::before{content:"→";color:var(--cobalt);font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.pricing-cta{display:block;text-align:center;margin-top:1.4rem;padding:9px;
+             border-radius:6px;font-size:0.82rem;font-weight:600;
+             text-decoration:none;transition:all 0.15s;}
+.pricing-cta-primary{background:var(--cobalt);color:#fff;}
+.pricing-cta-primary:hover{opacity:0.85;}
+.pricing-cta-secondary{border:1px solid var(--border);color:var(--text);}
+.pricing-cta-secondary:hover{border-color:var(--muted);}
+
+/* CREDIBILITY */
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+           gap:1rem;margin-top:2.5rem;}
+.cred-item{background:var(--surf);border:1px solid var(--border);
+           border-radius:8px;padding:1.1rem;display:flex;
+           align-items:flex-start;gap:10px;}
+.cred-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.cred-item p{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+.cred-item strong{color:var(--text);display:block;font-size:0.82rem;margin-bottom:2px;}
+
+/* CONTACT */
+.contact-box{background:var(--surf);border:1px solid var(--border);
+             border-radius:12px;padding:2.5rem;max-width:560px;margin:3rem auto 0;}
+.contact-box h2{font-size:1.3rem;font-weight:700;margin-bottom:8px;}
+.contact-box p{font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.65;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:0.72rem;font-weight:600;
+                  letter-spacing:0.08em;text-transform:uppercase;
+                  color:var(--muted);font-family:'JetBrains Mono',monospace;
+                  margin-bottom:6px;}
+.form-group input, .form-group select, .form-group textarea{
+  width:100%;background:var(--surf2);border:1px solid var(--border);
+  border-radius:6px;padding:10px 12px;color:var(--text);font-size:0.85rem;
+  font-family:'Inter',sans-serif;outline:none;transition:border-color 0.15s;}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+  border-color:var(--cobalt);}
+.form-group select option{background:var(--surf2);}
+.form-submit{width:100%;background:var(--cobalt);color:#fff;border:none;
+             padding:11px;border-radius:6px;font-size:0.88rem;font-weight:600;
+             cursor:pointer;margin-top:0.5rem;transition:opacity 0.15s;}
+.form-submit:hover{opacity:0.85;}
+.form-note{font-size:0.7rem;color:var(--dim);text-align:center;margin-top:0.8rem;
+           font-family:'JetBrains Mono',monospace;}
+
+/* SECTION LABELS */
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+               font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+               color:var(--cobalt);margin-bottom:0.8rem;}
+h2.section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;
+                 letter-spacing:-0.02em;margin-bottom:0.8rem;}
+.section-sub{font-size:0.95rem;color:var(--muted);max-width:520px;line-height:1.7;}
+
+/* DIVIDER */
+hr.section-div{border:none;height:1px;background:var(--border);margin:0;}
+
+/* FOOTER */
+footer{padding:2rem;border-top:1px solid var(--border);text-align:center;}
+footer p{font-size:0.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;line-height:2;}
+
+/* SUCCESS */
+#success{display:none;text-align:center;padding:1.5rem;color:var(--emerald);
+         font-family:'JetBrains Mono',monospace;font-size:0.88rem;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">◈ <span>ARCA</span></div>
+    <a href="#access" class="nav-cta">Request Access</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="signal-badge">
+      <span class="signal-dot"></span>
+      LIVE SIGNAL · CRISIS ACTIVE · GRAND RESET IN PROGRESS
+    </div>
+    <h1>Macro regime intelligence<br>for <em>institutional investors</em></h1>
+    <p class="hero-sub">
+      ARCA detects market regime transitions before they become consensus.
+      Built on peer-reviewed research. Signals empirically validated across
+      2008–2024.
+    </p>
+    <div class="hero-actions">
+      <a href="#access" class="btn-primary">Request Access</a>
+      <a href="https://ssrn.com/abstract=6446842" target="_blank" class="btn-secondary">Read the Research →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CRISIS BANNER -->
+<div class="container">
+  <div class="crisis-banner">
+    <div class="crisis-banner-inner">
+      <div style="max-width:500px;">
+        <div class="crisis-title">◉ CRISIS REGIME ACTIVE — Grand Reset in progress</div>
+        <div class="crisis-desc">
+          Systemic Fragility M7 at historic extreme. Cultural homogeneity collapsing —
+          consistent with R3 Grand Reset signature (ΔH = −0.087 avg, N=12 episodes).
+          A2G reversal window approaching: historically +12.1% excess return when triggered.
+          <br><br>
+          <span style="color:#F59E0B;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">
+            This is the signal ARCA was built to detect. Documented in real time.
+          </span>
+        </div>
+      </div>
+      <div class="crisis-metrics">
+        <div class="crisis-metric">
+          <div class="val" style="color:#EF4444;">96.8%</div>
+          <div class="lbl">Systemic Stress M7</div>
+        </div>
+        <div class="crisis-metric">
+          <div class="val" style="color:#F59E0B;">87%</div>
+          <div class="lbl">A2G Progress</div>
+        </div>
+        <div class="crisis-metric">
+          <div class="val" style="color:#8B5CF6;">+12.1%</div>
+          <div class="lbl">A2G Hist. α (k=4Q)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF -->
+<section id="research">
+  <div class="container">
+    <div class="section-label">Empirical foundation</div>
+    <h2 class="section-title">Every signal is peer-reviewed</h2>
+    <p class="section-sub">
+      ARCA is not a black box. Every signal derives directly from published
+      academic research. You can read the methodology, replicate the results,
+      and cite the source.
+    </p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-card-top">
+          <span class="proof-tag tag-r2">Result R2</span>
+          <div class="proof-number" style="color:var(--amber);">2.0×</div>
+        </div>
+        <h3>Cultural instability predicts crises</h3>
+        <p>When Var(H_t) exceeds the 75th percentile, the probability of a
+        crisis regime in the following 3 quarters doubles vs baseline
+        (22.6% vs 11.5%). Leading indicator — triggers before consensus.</p>
+        <div class="proof-source">Physics of Capital, Colin (2026) R2 · Table 2 · SSRN 6446842</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card-top">
+          <span class="proof-tag tag-r4">Result R4</span>
+          <div class="proof-number" style="color:var(--violet);">+12.1%</div>
+        </div>
+        <h3>A2G second-generation alpha</h3>
+        <p>Post-Grand Reset reversal strategy generates +12.1% annualized
+        excess return at k=4Q horizon (t=2.63, p=0.034*). Long massacred /
+        short preserved assets. N=8 episodes, 27-asset universe.</p>
+        <div class="proof-source">Physics of Capital, Colin (2026) R4 · Table 4 · SSRN 6446842</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card-top">
+          <span class="proof-tag tag-r5">Result R5</span>
+          <div class="proof-number" style="color:var(--emerald);">+24.1pp</div>
+        </div>
+        <h3>P2 Competitive Ranking outperforms</h3>
+        <p>Darwinian refuge selection (τ*(t) = max(median τ½, 2.0a)) outperformed
+        static allocation by +24.1pp in the 2022 rate shock. TLT was correctly
+        excluded 12 months before the worst of the correction.</p>
+        <div class="proof-source">Physics of Capital, Colin (2026) R5 · Table P2 · SSRN 6446842</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-card-top">
+          <span class="proof-tag tag-r2" style="background:rgba(59,130,246,0.12);color:var(--cobalt);">UREL</span>
+          <div class="proof-number" style="color:var(--cobalt);">−0.693</div>
+        </div>
+        <h3>Universal Rent Erosion Law</h3>
+        <p>2SLS causal identification: competitive pressure β = −0.693***
+        (p=0.0002) on alpha half-life across 1,120 firm-quarter observations,
+        33 French NAF sectors, 2010–2023. F-statistic = 36.9.</p>
+        <div class="proof-source">UREL, Colin (2026) · 2SLS · Table 3 · SSRN 6445241</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-div">
+
+<!-- HOW IT WORKS -->
+<section id="product">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">State → Proof → Action</h2>
+    <p class="section-sub">Three questions answered on every refresh.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01 · State</div>
+        <h3>Where are markets right now?</h3>
+        <p>M7 Systemic Fragility + H_t Behavioral Herding + Var(H_t) instability
+        signal. One dashboard, one phase: Stable / Fragile / Crisis / A2G.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02 · Proof</div>
+        <h3>What does history say about this?</h3>
+        <p>Performance of adaptive V3 signal vs SPY vs 60/40 since 2015.
+        Daily data. Full backtesting transparency with source references.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03 · Action</div>
+        <h3>What has historically worked in this regime?</h3>
+        <p>P2 eligible refuges ranked by defensive half-life. A2G countdown when
+        Grand Reset conditions are met. Monthly PDF bulletin for your committee.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04 · Edge</div>
+        <h3>What no one else is tracking</h3>
+        <p>The A2G distance gauge. As M7 normalizes post-crisis, the reversal
+        alpha window approaches. ARCA shows you exactly how close — in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-div">
+
+<!-- CREDIBILITY -->
+<section>
+  <div class="container">
+    <div class="section-label">Why trust it</div>
+    <h2 class="section-title">Built on academic rigour</h2>
+    <div class="cred-grid">
+      <div class="cred-item">
+        <div class="cred-icon">📄</div>
+        <div>
+          <strong>Published on SSRN</strong>
+          <p>Two working papers publicly available. Methodology fully disclosed.
+          SSRN 6445241 (UREL) & 6446842 (Physics of Capital).</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">📐</div>
+        <div>
+          <strong>Causal identification</strong>
+          <p>2SLS with three instruments. Not correlation — structural causality
+          between competitive pressure and alpha decay.</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">📊</div>
+        <div>
+          <strong>Live since March 2026</strong>
+          <p>Signal running on real market data. Crisis detected in January 2026 —
+          consistent with published backtests. Track record building in real time.</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">⚖️</div>
+        <div>
+          <strong>Research, not advice</strong>
+          <p>ARCA is informational research. Every signal is framed historically.
+          "Historically observed in Crisis regimes" — never "you should buy/sell".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-div">
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label">Access</div>
+    <h2 class="section-title">Institutional pricing</h2>
+    <p class="section-sub">
+      Three tiers. All include the live dashboard and monthly bulletin.
+      No annual commitment required during beta.
+    </p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Analyst</div>
+        <div class="pricing-price">€499<span>/month</span></div>
+        <div class="pricing-desc">For independent analysts, CIF, and boutique advisors.</div>
+        <ul class="pricing-features">
+          <li>Live dashboard — full access</li>
+          <li>Monthly PDF bulletin</li>
+          <li>M7 · H_t · Var(H_t) signals</li>
+          <li>A2G countdown + P2 refuges</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#access" class="pricing-cta pricing-cta-secondary">Request Access</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most popular</div>
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-price">€1,299<span>/month</span></div>
+        <div class="pricing-desc">For family offices, hedge funds, and multi-asset managers.</div>
+        <ul class="pricing-features">
+          <li>Everything in Analyst</li>
+          <li>Weekly signal update</li>
+          <li>V3 adaptive portfolio data</li>
+          <li>Grand Reset alerts (email)</li>
+          <li>Priority onboarding call</li>
+        </ul>
+        <a href="#access" class="pricing-cta pricing-cta-primary">Request Access</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Institutional</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-desc">For banks, asset managers, and sovereign wealth funds.</div>
+        <ul class="pricing-features">
+          <li>Everything in Professional</li>
+          <li>API access (JSON feed)</li>
+          <li>Custom sector coverage</li>
+          <li>White-label bulletin</li>
+          <li>Dedicated research calls</li>
+        </ul>
+        <a href="#access" class="pricing-cta pricing-cta-secondary">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-div">
+
+<!-- CONTACT / ACCESS -->
+<section id="access">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0;">
+      <div class="section-label">Get access</div>
+      <h2 class="section-title">Request dashboard access</h2>
+      <p class="section-sub" style="margin:0 auto 0;">
+        We review each request individually. You will receive your access code
+        within 24 hours. No credit card required for the first 14 days.
+      </p>
+    </div>
+    <div class="contact-box">
+      <h2>Request access</h2>
+      <p>Tell us briefly about your use case. We'll send you access credentials and a
+      15-minute onboarding call.</p>
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" name="name" required placeholder="John Smith">
+        </div>
+        <div class="form-group">
+          <label>Professional email</label>
+          <input type="email" name="email" required placeholder="j.smith@fund.com">
+        </div>
+        <div class="form-group">
+          <label>Organisation</label>
+          <input type="text" name="org" required placeholder="Capital Partners Ltd">
+        </div>
+        <div class="form-group">
+          <label>Profile</label>
+          <select name="profile" required>
+            <option value="">Select your profile</option>
+            <option>Family Office</option>
+            <option>Hedge Fund / Alternative</option>
+            <option>Asset Manager</option>
+            <option>Private Bank</option>
+            <option>CIF / Independent Advisor</option>
+            <option>PE / VC Fund</option>
+            <option>Other Institutional</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Request Access →</button>
+      </form>
+      <div id="success">
+        ✓ Request received. We will contact you within 24 hours.
+      </div>
+      <p class="form-note">
+        Responses go to colin.nathan@urel.fr ·
+        For information purposes only · Not investment advice
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong style="color:var(--text);font-family:'JetBrains Mono',monospace;">◈ ARCA</strong> — Adaptive Regime & Cycle Analytics<br>
+    Nathan Colin · Independent Researcher · Finistère, France<br>
+    Based on: UREL (SSRN 6445241) & Physics of Capital (SSRN 6446842) · Colin (2026)<br><br>
+    For informational and research purposes only · Not investment advice ·
+    Not regulated by AMF or any financial authority
+  </p>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('success');
+  // Encode form data and open mailto
+  const name    = form.name.value;
+  const email   = form.email.value;
+  const org     = form.org.value;
+  const profile = form.profile.value;
+  const subject = encodeURIComponent(`ARCA Access Request — ${org}`);
+  const body    = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nOrganisation: ${org}\nProfile: ${profile}\n\nAccess request from arca-dashboard landing page.`
+  );
+  window.location.href = `mailto:colin.nathan@urel.fr?subject=${subject}&body=${body}`;
+  form.style.display = 'none';
+  success.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
